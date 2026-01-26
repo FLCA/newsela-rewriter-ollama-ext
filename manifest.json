@@ -1,0 +1,23 @@
+{
+  "name": "Newsela-style Level Rewriter (Ollama)",
+  "version": "0.1.0",
+  "manifest_version": 3,
+  "description": "Rewrite current page content into 5 Newsela-style reading levels using local Ollama.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1:11434/*", "http://localhost:11434/*"],
+  "action": {
+    "default_title": "Rewrite Levels",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["vendor/Readability.js", "contentScript.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

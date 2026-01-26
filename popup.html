@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        width: 360px;
+        margin: 12px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        opacity: 0.82;
+        margin-top: 10px;
+      }
+      input, select, button, textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 6px;
+      }
+      button {
+        padding: 10px;
+        cursor: pointer;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      .row > * {
+        flex: 1;
+      }
+      textarea {
+        height: 86px;
+        resize: vertical;
+      }
+      .hint {
+        font-size: 12px;
+        opacity: 0.7;
+        margin-top: 10px;
+        line-height: 1.35;
+      }
+      .subhint {
+        font-size: 11px;
+        opacity: 0.65;
+        margin-top: 4px;
+        line-height: 1.3;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="row">
+      <div>
+        <label>Ollama URL</label>
+        <input id="ollamaUrl" class="mono" placeholder="http://127.0.0.1:11434" />
+      </div>
+      <div>
+        <label>Model</label>
+        <input id="model" class="mono" placeholder="qwen2.5:14b-instruct-q4_K_M" />
+      </div>
+    </div>
+
+    <label>Extra instructions (optional)</label>
+    <textarea id="extra" placeholder="e.g., keep medical terms; define them in L1–L2"></textarea>
+
+    <label>Chunk preset</label>
+    <select id="preset">
+      <option value="auto">🤖 Auto (by article length)</option>
+      <option value="custom">Custom (manual)</option>
+      <option value="fast">⚡ Fast (12000 / 400)</option>
+      <option value="balanced">⚖️ Balanced (9000 / 600)</option>
+      <option value="safe">🛡 Safe (6500 / 900)</option>
+    </select>
+    <div class="subhint">
+      Auto picks a preset based on extracted main text length (Readability). Manual edits will switch to Custom.
+    </div>
+
+    <label>Chunk max chars</label>
+    <input id="maxCharsPerChunk" type="number" min="2000" max="50000" step="500" />
+    <div class="subhint">
+      Bigger = fewer chunks (faster) but higher context/VRAM pressure. Common: 7000–12000.
+    </div>
+
+    <label>Chunk overlap chars</label>
+    <input id="overlapChars" type="number" min="0" max="5000" step="100" />
+    <div class="subhint">
+      Overlap helps continuity across chunk boundaries. Common: 400–1000.
+    </div>
+
+    <div class="row" style="margin-top: 12px;">
+      <button id="run">Rewrite this page</button>
+      <button id="toggle">Toggle panel</button>
+    </div>
+
+    <div class="hint">
+      Settings are saved. Chunk parameters affect how the page is split before sending to Ollama.
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
